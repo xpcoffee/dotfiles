@@ -1,6 +1,7 @@
 {
   "env": {
-    "CLAUDE_ENV_FILE": "/home/rick/.claude_env"
+    "CLAUDE_ENV_FILE": "/home/rick/.claude_env",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
   },
   "attribution": {
     "commit": "",
@@ -82,18 +83,5 @@
   },
   "spinnerTipsEnabled": false,
   "skipDangerousModePermissionPrompt": true,
-  "skipAutoPermissionPrompt": true,
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Read|Grep|Glob|Bash|Write|Edit|MultiEdit|NotebookEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "$HOME/.claude/skills/run-loop/scripts/loop-guard.sh"
-          }
-        ]
-      }
-    ]
-  }
+  "skipAutoPermissionPrompt": true
 }

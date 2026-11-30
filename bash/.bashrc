@@ -51,6 +51,8 @@ if [ -x "$(command -v go)" ]; then
     PATH="$PATH:$(go env GOPATH)/bin"
 fi
 export PATH="$PATH:/opt/nvim-linux-x86_64/bin/"
+# mise shims (hk, ast-grep, oxfmt, typos) so git hooks work in non-interactive shells
+export PATH="$HOME/.local/share/mise/shims:$PATH"
 
 # If not running interactively, don't do anything
 case $- in

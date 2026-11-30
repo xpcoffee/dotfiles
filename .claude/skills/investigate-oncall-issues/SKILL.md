@@ -41,7 +41,7 @@ Create a task list with one task per issue or cluster, plus a final synthesis ta
 
 Run the investigations sequentially so results stay clean and the log and tracker calls do not collide. For a known duplicate pair, investigate the shared signal once and note the duplicate.
 
-Spawn a general-purpose subagent per issue or cluster. Each subagent prompt must include:
+Spawn a general-purpose subagent (`model: sonnet`; `haiku` when the issue only needs log lookups) per issue or cluster. Each subagent prompt must include:
 
 1. **The alert facts** already extracted: rule, fire time, threshold, severity, embedded query, and any operator or analysis notes from the comments. State what is already known so the subagent extends it.
 2. **The log-query rule** from `work-config.md`: which tool to use, the resource and role map, the output and ID conventions, and the constraint to avoid the raw cloud CLI. Point the subagent at the log-diving skill named in `work-config.md`.
