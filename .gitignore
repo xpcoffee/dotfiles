@@ -23,3 +23,6 @@ bin/aiq
 
 # Machine-local settings that must not be published (work organisation, areas).
 nvim/lua/xpcoffee/local/
+
+# Claude Code session worktrees.
+.claude/worktrees/
