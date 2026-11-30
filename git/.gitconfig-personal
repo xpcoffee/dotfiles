@@ -4,4 +4,7 @@ email = xpc.dev@gmail.com
 
 [credential "https://github.com"]
 	username = xpcoffee
+	# `gh auth git-credential` only serves gh's active account, which is the work one.
+	helper =
+	helper = "!f() { test \"$1\" = get && echo username=xpcoffee && echo password=$(gh auth token --user xpcoffee); }; f"
 
