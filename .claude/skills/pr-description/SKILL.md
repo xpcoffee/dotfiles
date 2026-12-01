@@ -15,7 +15,23 @@ Put the reasoning a reviewer needs to approve the change in the description. Put
 
 Write every bullet as one short line that states a salient point at a high level: the behaviour, decision or risk, in words a reviewer recognises. Class, method, exception and metric names, field lists and test counts stay in the code and the linked doc; name one only when the point means nothing without it. For example, "A sent letter can no longer change; correcting it starts a new letter." rather than a bullet that lists the exception, its reason codes and the metric that counts it.
 
-The description has five sections, in this order. Nothing else: no file inventory, no list of what each file changed, no conditions for later stories (the work items track those), and no boilerplate a repo template adds for reviewers, such as a review-label legend. Keep a template section only when a repo check reads it, such as a persona line or a checklist.
+The description opens with the plan link and, when another team owns a changed file, an Approvals list (see "Approvals"). Then come five sections, in this order. Nothing else: no file inventory, no list of what each file changed, no conditions for later stories (the work items track those), and no boilerplate a repo template adds for reviewers, such as a review-label legend. Keep a template section only when a repo check reads it, such as a persona line or a checklist.
+
+## Approvals
+
+When the change touches files that a team other than the author's owns, start the description, straight after the plan link, with an Approvals list. It tells each owning team exactly which files it needs to review, so it can approve without reading the rest of the change. Work out the owners from the repository's CODEOWNERS file (last matching rule wins) over the change's file list, rather than from folder names. For each team, list each file it owns by full path, with one line on what changed in it. A last line says who covers the rest.
+
+```markdown
+Approvals:
+
+- `@acme/platform` needs to review only these two files, which move key fetching out of blob copy into one shared cache:
+  - `src/Library/BlobStorage/KeyCache.cs` (new): fetches and caches the key, and never caches a failed fetch.
+  - `src/Library/BlobStorage/BlobCopyAuthorization.cs`: uses the shared cache; its permissions and lifetimes are unchanged.
+- `@acme/clinical` reviews the grants in `DoctorRole.cs` and `OperatorRole.cs`.
+- The default owners cover the rest.
+```
+
+Request a review from each team in the list when you add it.
 
 ## The five sections
 
@@ -131,12 +147,13 @@ The doc holds the depth: the decision and its reasoning, the schema, the sequenc
 
 ## Self-check before presenting
 
-1. Does the description have the five sections (why, intent, approach, risks, confidence), in order, and nothing else? No "what changed" section, no conditions for later stories, no template boilerplate that no check reads.
-2. Does Intent come straight after Why, with the intent as plain text, one prose sentence on what the bullets carry, and bullets in the form "<behaviour>, so <why>. Validated via <kind>.", grouped under headings when they serve different parts of the intent, with no checkboxes and no test names? Does every Metric bullet this PR's code delivers appear, and none that is met outside the PR, and does "Key decisions" follow, holding only decisions the intent does not state, with implementation detail left to the code or the loop's open-questions page?
-3. Is every block of reasoning longer than a short paragraph moved to a linked doc, and is every bullet one short, high-level line?
-4. Does the approach section carry a diagram of the right type, with nodes named after real code and scoped to what changed (or one line saying why not)?
-5. Do the risks come before confidence, and cover deploying and rolling back, plus any unmitigated gap?
-6. Does "how have we built confidence" answer each risk with its mitigation or its rollout signal, mark unfinished steps "(not done yet)", and contain no Gherkin?
-7. Have you run `writing-style:output-brief` over the finished draft, sentences and diagram labels both?
+1. When another team owns a changed file, does an Approvals list come straight after the plan link, naming each such file by full path under its team, with owners taken from CODEOWNERS?
+2. Does the description have the five sections (why, intent, approach, risks, confidence), in order, and nothing else? No "what changed" section, no conditions for later stories, no template boilerplate that no check reads.
+3. Does Intent come straight after Why, with the intent as plain text, one prose sentence on what the bullets carry, and bullets in the form "<behaviour>, so <why>. Validated via <kind>.", grouped under headings when they serve different parts of the intent, with no checkboxes and no test names? Does every Metric bullet this PR's code delivers appear, and none that is met outside the PR, and does "Key decisions" follow, holding only decisions the intent does not state, with implementation detail left to the code or the loop's open-questions page?
+4. Is every block of reasoning longer than a short paragraph moved to a linked doc, and is every bullet one short, high-level line?
+5. Does the approach section carry a diagram of the right type, with nodes named after real code and scoped to what changed (or one line saying why not)?
+6. Do the risks come before confidence, and cover deploying and rolling back, plus any unmitigated gap?
+7. Does "how have we built confidence" answer each risk with its mitigation or its rollout signal, mark unfinished steps "(not done yet)", and contain no Gherkin?
+8. Have you run `writing-style:output-brief` over the finished draft, sentences and diagram labels both?
 
 Fix every failure before showing the draft. The template in `templates/pr-body.template.md` is the shape to fill.

@@ -1,5 +1,11 @@
 Tracking: [<plan doc title>](<plan doc link>) <!-- only when the work comes from a plan doc; a stack line goes here too -->
 
+Approvals: <!-- only when another team owns a changed file; owners from CODEOWNERS, last matching rule wins -->
+
+- `@<org>/<team>` needs to review only these files, which <what the change does to them>:
+  - `<full/path/to/file>`: <one line on what changed in it>
+- The default owners cover the rest.
+
 # Why
 
 > Resolves AB#<id>
