@@ -11,6 +11,7 @@ How this directory maps into `~/.claude/`, and how work (private) config stays o
 | `settings.local.json` | `~/.claude/settings.local.json` (stow symlink) | no (gitignored) | this repo's project only |
 | `mcp_settings.json` | `~/.claude/mcp_settings.json` (stow symlink) | yes | — |
 | `agents/`, `skills/`, `commands/` | `~/.claude/...` (stow symlink) | yes, except `work-*` entries | — |
+| `hooks/` | `~/.claude/hooks/` (stow symlink), registered in `settings.json` | yes | user / global |
 | `writing/ai-isms.md` | `~/.claude/writing/ai-isms.md` (stow symlink) | yes | — |
 | `../claude-md/CLAUDE.md` | `~/CLAUDE.md` (stow symlink, `$HOME` target) | yes | user / global |
 
