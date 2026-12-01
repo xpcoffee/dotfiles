@@ -61,6 +61,15 @@ Then, for the behaviour the intent names:
 3. **Look for the old assumption surviving.** Steps next to the fixed one often encode the same assumption (a sibling step still branching on status).
 4. **Check what the path is fed.** A pure function can be right while its caller passes it empty or default data for the new scenario (a query `enabled` only for the old case). Unit tests that pass values in directly will not catch this.
 5. **Look for side doors.** Banners, buttons, deep links and "quick actions" that jump to the end of a flow skip the steps the flow is meant to enforce.
+6. **Follow a value that can be absent by design.** When a value legitimately has no answer for some inputs (no scanning doctor for a referral that did not come from a scan), walk each consumer with that input: what is offered to the user, what validation or readiness says, what the user can do about it, the wording they see, and what the logs record. The change usually handles the absence where it is produced and nowhere else. Example from a referral-letter review:
+
+   ```
+   journal-note referral, intro "…reviewed by [ScanningDoctorName]."
+     template offered?  yes, templates match by type and market only
+     readiness          token missing, ready-to-send refused
+     user can           only delete the phrase
+     logs               nothing for this case
+   ```
 
 Run the searches yourself when they fit in a handful of greps across one or two repos. Delegate to an `Explore` agent with a narrow brief when a sweep spans three or more repos or needs more than about fifteen files read, and keep the conclusion, not the dumps.
 
