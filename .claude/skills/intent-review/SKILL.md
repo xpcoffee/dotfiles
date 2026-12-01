@@ -163,8 +163,8 @@ sequenceDiagram
 
 ## Presenting and posting
 
-1. Show the review to the user in the terminal first. Do not post unless they ask.
-2. When asked for a shareable version, redraft each gap as its own PR comment in the format below (introduce the intent, drop session context) and show them all before posting.
+1. Show the review to the user in the terminal, then, in the same reply, the comments you would post: each gap redrafted as its own PR comment in the format below (introduce the intent, drop session context), with the file and line it would sit on. Post only when the user asks.
+2. Draft comments only for points no other reviewer has raised. A gap a person or a bot such as Copilot already has a thread on is covered there: report its status in the review, and say in one line which drafts you left out for that reason.
 3. Comments to another person start with `[rickbot]` and are worded as from an agent, never first person.
 
 ### Shareable comment format
