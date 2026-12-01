@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# git files-from <ref> [--] <path>...
+#
+# Writes <path>... as they are at <ref> into the working tree and index, like
+# `git checkout <ref> -- <path>...`, but refuses when any of those paths has
+# uncommitted changes, so nothing it overwrites is lost: the previous content
+# is still in HEAD.
+#
+# Exists for agents: ~/.claude/hooks/git-guard.sh refuses `git checkout <ref> --`
+# and points here.
+set -euo pipefail
+
+usage() { echo "usage: git files-from <ref> [--] <path>..." >&2; exit 64; }
+[[ $# -ge 2 ]] || usage
+ref="$1"; shift
+[[ "${1:-}" == "--" ]] && shift
+[[ $# -ge 1 ]] || usage
+
+git rev-parse --verify --quiet "${ref}^{commit}" >/dev/null || { echo "git files-from: '$ref' is not a commit" >&2; exit 1; }
+
+dirty="$(git status --porcelain --untracked-files=all -- "$@")"
+if [[ -n "$dirty" ]]; then
+  echo "git files-from: refused, these paths have uncommitted changes that would be overwritten:" >&2
+  echo "$dirty" >&2
+  echo "commit them first (a WIP commit is fine), then run this again" >&2
+  exit 1
+fi
+
+git checkout "$ref" -- "$@"
+git status --short -- "$@"

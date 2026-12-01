@@ -81,6 +81,16 @@
       ]
     }
   },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "\"$HOME\"/.claude/hooks/git-guard.sh", "timeout": 10 }
+        ]
+      }
+    ]
+  },
   "spinnerTipsEnabled": false,
   "skipDangerousModePermissionPrompt": true,
   "skipAutoPermissionPrompt": true
