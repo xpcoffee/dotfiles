@@ -88,26 +88,34 @@ Run `writing-style:output-brief` before drafting. The reader is usually the PR a
 
 ### Shape
 
+The review is the header plus the comments you would post. The gaps appear once, as comment previews; there is no separate gap write-up and no preamble before the verdict.
+
 ```
 [verdict: one or two sentences, does it meet the intent]
-[intent: one sentence, only when the reader has not seen it]
+Intent, as understood: one or two sentences, with where it came from
+  (the user, the PR description, the work item) and whether the user confirmed it
+What holds: two to four bullets, each a path or claim checked and found right
+Risk: who is harmed if the intent is missed, how, how reversible,
+  and so how deep the trace went
 [earlier points: table of point | fixed / partly fixed / open | evidence,
  only when the PR has earlier review feedback]
 
-Gap 1  claim (one line)
-       visual: what happens vs what should happen
-       why it matters (one line, tied to the risk)
-       recommendation (one line) + visual of the fix
-Gap 2  ...
+Comment 1  file:line it sits on (and the real line, if anchored off the diff)
+           the comment rendered as it would show on GitHub
+Comment 2  ...
+Not drafted: one line per gap another reviewer already raised
 
 Outside this PR: one line each
 Not confirmed:   one line each
+How to post:     one line ("post 1", "post both")
 ```
+
+Render each preview as a Markdown blockquote, not a code fence, so the reader sees the label, inline code and visual as the author will. Put the comment's visual in a fenced block inside the blockquote, in its plain-text form, because the terminal does not render Mermaid.
 
 ### Rules
 
-- **High level first.** Lead each gap with the behaviour ("a pilot visit made Ongoing before its draw skips the draw screens"), not the mechanism. Put function names and line numbers after, as a pointer.
-- **Compact.** One short paragraph or a few bullets per gap. Aim for the whole review to fit on one screen. If a gap needs more, the detail goes in an inline comment on the line, and the summary links to it.
+- **High level first.** Lead each comment with the behaviour ("a pilot visit made Ongoing before its draw skips the draw screens"), not the mechanism. Put function names and line numbers after, as a pointer.
+- **Compact.** One short paragraph or a few bullets per comment. Aim for the whole review to fit on one screen.
 - **Every gap and every recommendation carries at least one visual example.** A visual that just restates the sentence does not count: it must show a concrete scenario, path, or value. Pick the form by the kind of gap:
 
   | Kind of gap                                      | Visual                         |
@@ -118,8 +126,8 @@ Not confirmed:   one line each
   | Ordering, timing or caching across components    | Sequence across components     |
   | Any recommendation for a code change             | Suggested change as a diff     |
 
-- **Full treatment for at most four gaps.** If there are more, give the four highest-risk gaps the full shape and put the rest in one scenario table, which counts as their visual. Items marked minor, "outside this PR" and "not confirmed" get one line each and no visual.
-- **Length.** Aim for about 300 words of prose, not counting the visuals. Past that, move detail into inline comments and link them.
+- **At most four comments for gaps.** If there are more, draft comments for the four highest-risk gaps and put the rest in one PR-level comment with a scenario table, which counts as their visual. "Outside this PR" and "not confirmed" items get one line each and no visual.
+- **Length.** Aim for about 300 words of prose across the header and the comments, not counting the visuals.
 - **Rank by risk**, not by the order found. Minor items go last, marked minor.
 - **Match emphasis to the fact.** No "critical", "serious", "major" unless the risk phase supports it; give the scenario instead.
 - **State what you did not check.** One line.
@@ -172,7 +180,7 @@ sequenceDiagram
 
 ## Presenting and posting
 
-1. Show the review to the user in the terminal, then, in the same reply, the comments you would post: each gap redrafted as its own PR comment in the format below (introduce the intent, drop session context), with the file and line it would sit on. Post only when the user asks.
+1. Show the review to the user in the terminal in the shape above: each gap is already its own PR comment in the format below (introduce the intent, drop session context), with the file and line it would sit on. Post only when the user asks.
 2. Draft comments only for points no other reviewer has raised. A gap a person or a bot such as Copilot already has a thread on is covered there: report its status in the review, and say in one line which drafts you left out for that reason.
 3. Comments to another person start with `[rickbot]` and are worded as from an agent, never first person.
 
@@ -222,7 +230,7 @@ When the user says the author pushed changes:
 2. Map each earlier gap to **fixed**, **partly fixed**, or **open**, with one line of evidence each. Respect the scope the user already set (gaps they said can wait stay out).
 3. For each fix, re-run phase 3 step 4: a fix in the inner function is only partial if the real entry point still feeds it the old data.
 4. Check new review comments from others against the intent; adopt the ones that bear on it.
-5. Report in the same compact shape, with a visual for anything still open or partly fixed.
+5. Report in the same shape: the header with the earlier-points table, then a comment preview for anything still open or partly fixed, drafted as a reply on its existing thread.
 
 ## Wrap-up
 
