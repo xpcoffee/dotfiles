@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
   Example "workspace cluster" launcher: opens a set of programs together and
-  lets komorebi's workspace_rules (in komorebi.json) auto-route each one to
+  lets komorebi's initial_workspace_rules (in komorebi.json) auto-route each one to
   the right workspace as it opens.
 
 .DESCRIPTION
@@ -9,7 +9,7 @@
   open clusters of programs together" requirement. komorebi has no built-in
   session save/restore, so the pattern instead is:
 
-    1. Add a workspace_rules entry to komorebi.json naming the exe(s) that
+    1. Add an initial_workspace_rules entry to komorebi.json naming the exe(s) that
        belong on a given workspace (see the "coding" workspace example in
        the proposal doc).
     2. Write a tiny script like this one per cluster that just launches the
