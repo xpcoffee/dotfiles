@@ -29,7 +29,7 @@
     {
       "workspaces": [
         {
-          "name": "1",
+          "name": "Comms",
           "layout": "BSP",
           "initial_workspace_rules": [
             { "kind": "Exe", "id": "WhatsApp.Root.exe", "matching_strategy": "Equals" },
@@ -41,14 +41,14 @@
           ]
         },
         {
-          "name": "2",
+          "name": "Research",
           "layout": "BSP",
           "initial_workspace_rules": [
             { "kind": "Exe", "id": "msedge.exe", "matching_strategy": "Equals" }
           ]
         },
         {
-          "name": "3",
+          "name": "Coding",
           "layout": "BSP",
           "initial_workspace_rules": [
             { "kind": "Exe", "id": "WindowsTerminal.exe", "matching_strategy": "Equals" },
@@ -58,7 +58,7 @@
           ]
         },
         {
-          "name": "4",
+          "name": "Recreation",
           "layout": "BSP",
           "initial_workspace_rules": [
             { "kind": "Exe", "id": "Spotify.exe", "matching_strategy": "Equals" },
@@ -66,11 +66,11 @@
             { "kind": "Exe", "id": "steamwebhelper.exe", "matching_strategy": "Equals" }
           ]
         },
-        { "name": "5", "layout": "BSP" },
-        { "name": "6", "layout": "BSP" },
-        { "name": "7", "layout": "BSP" },
-        { "name": "8", "layout": "BSP" },
-        { "name": "9", "layout": "BSP" }
+        { "name": "Scratch 5", "layout": "BSP" },
+        { "name": "Scratch 6", "layout": "BSP" },
+        { "name": "Scratch 7", "layout": "BSP" },
+        { "name": "Scratch 8", "layout": "BSP" },
+        { "name": "Scratch 9", "layout": "BSP" }
       ]
     }
   ],

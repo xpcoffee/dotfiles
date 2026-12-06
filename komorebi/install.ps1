@@ -19,6 +19,8 @@
   6. Validates the configuration with `komorebic check` before starting anything.
   7. Starts komorebi + whkd.
   8. Registers autostart at login.
+  9. Installs komorebi-tray (workspace number in the system tray) and starts it
+     at login.
 
 .PARAMETER DotfilesPath
   Local path to the xpcoffee/dotfiles clone. Defaults to $HOME\dotfiles.
@@ -146,6 +148,41 @@ komorebic start --whkd
 # --- 8. Autostart on login --------------------------------------------------
 Write-Step "Registering autostart at login"
 komorebic enable-autostart --whkd
+
+# --- 9. Workspace indicator in the system tray ------------------------------
+# komorebi-tray isn't on winget, and its MSI installs per-machine (needs admin), so
+# use the release ZIP in the user's Programs folder instead. The pinned hash is the
+# one GitHub publishes for the release asset; bump both together.
+# Hotkeys: the tray runs one AutoHotkey "profile" from <config>\profiles and seeds
+# its own Alt bindings there if the folder is empty. profiles\whkd.ahk (a no-op,
+# selected in komorebi-tray.ini) is committed so that never happens alongside whkd.
+$TrayVersion = "0.2.1"
+$TraySha256  = "d4d3edc8b4cc008c412bd3b808d28727540c938696484cc1d681628d3ca7af96"
+$TrayDir     = Join-Path $env:LOCALAPPDATA "Programs\komorebi-tray"
+$TrayExe     = Join-Path $TrayDir "komorebi-tray.exe"
+
+if (-not (Test-Path $TrayExe)) {
+    Write-Step "Installing komorebi-tray $TrayVersion"
+    $zip = Join-Path $env:TEMP "KomorebiTray-$TrayVersion.zip"
+    Invoke-WebRequest "https://github.com/starise/komorebi-tray/releases/download/v$TrayVersion/KomorebiTray-$TrayVersion.zip" -OutFile $zip
+    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $TraySha256) {
+        Remove-Item $zip
+        throw "komorebi-tray download did not match the expected SHA256 - not installing it."
+    }
+    Expand-Archive $zip -DestinationPath $TrayDir -Force
+    Remove-Item $zip
+}
+
+Write-Step "Registering komorebi-tray autostart at login"
+$startup  = [Environment]::GetFolderPath("Startup")
+$shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $startup "komorebi-tray.lnk"))
+$shortcut.TargetPath       = $TrayExe
+$shortcut.WorkingDirectory = $TrayDir
+$shortcut.Save()
+
+if (-not (Get-Process komorebi-tray -ErrorAction SilentlyContinue)) {
+    Start-Process $TrayExe -WorkingDirectory $TrayDir
+}
 
 Write-Host ""
 Write-Host "Done. komorebi + whkd are running and registered to start at login." -ForegroundColor Green
