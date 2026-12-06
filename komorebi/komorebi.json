@@ -31,7 +31,7 @@
         {
           "name": "1",
           "layout": "BSP",
-          "workspace_rules": [
+          "initial_workspace_rules": [
             { "kind": "Exe", "id": "WhatsApp.Root.exe", "matching_strategy": "Equals" },
             { "kind": "Exe", "id": "ms-teams.exe", "matching_strategy": "Equals" },
             { "kind": "Exe", "id": "Discord.exe", "matching_strategy": "Equals" },
@@ -43,14 +43,14 @@
         {
           "name": "2",
           "layout": "BSP",
-          "workspace_rules": [
+          "initial_workspace_rules": [
             { "kind": "Exe", "id": "msedge.exe", "matching_strategy": "Equals" }
           ]
         },
         {
           "name": "3",
           "layout": "BSP",
-          "workspace_rules": [
+          "initial_workspace_rules": [
             { "kind": "Exe", "id": "WindowsTerminal.exe", "matching_strategy": "Equals" },
             { "kind": "Exe", "id": "Code.exe", "matching_strategy": "Equals" },
             { "kind": "Exe", "id": "claude.exe", "matching_strategy": "Equals" },
@@ -60,7 +60,7 @@
         {
           "name": "4",
           "layout": "BSP",
-          "workspace_rules": [
+          "initial_workspace_rules": [
             { "kind": "Exe", "id": "Spotify.exe", "matching_strategy": "Equals" },
             { "kind": "Exe", "id": "steam.exe", "matching_strategy": "Equals" },
             { "kind": "Exe", "id": "steamwebhelper.exe", "matching_strategy": "Equals" }
@@ -81,10 +81,9 @@
     { "kind": "Exe", "id": "Steam.exe", "matching_strategy": "Equals" },
     { "kind": "Exe", "id": "EpicGamesLauncher.exe", "matching_strategy": "Equals" },
     { "kind": "Exe", "id": "GalaxyClient.exe", "matching_strategy": "Equals" },
-    { "kind": "Exe", "id": "Battle.net.exe", "matching_strategy": "Equals" }
-  ],
-
-  "manage_rules": [
-    { "kind": "Exe", "id": "claude.exe", "matching_strategy": "Equals" }
+    { "kind": "Exe", "id": "Battle.net.exe", "matching_strategy": "Equals" },
+    { "kind": "Class", "id": "IME", "matching_strategy": "Equals" },
+    { "kind": "Class", "id": "MSCTFIME UI", "matching_strategy": "Equals" },
+    { "kind": "Class", "id": "SysDragImage", "matching_strategy": "Equals" }
   ]
 }

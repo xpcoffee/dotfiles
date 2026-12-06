@@ -105,13 +105,13 @@ komorebic monitor-work-area-offset 0 0 0 0 0
   and gitignored.
 - `scripts/start-cluster-coding.ps1` — example "workspace cluster" launcher
   (opens editor + terminal + browser together). `komorebi.json`'s
-  `workspace_rules` route each app to the right workspace as it opens;
+  `initial_workspace_rules` route each app to the right workspace as it opens;
   duplicate this script per cluster you want.
 
 ## Workspace layout
 
 Workspaces 1-4 have a theme, and the most-used apps are routed to them
-automatically via `workspace_rules` in `komorebi.json`. 5-9 are unassigned
+automatically via `initial_workspace_rules` in `komorebi.json`. 5-9 are unassigned
 scratch space.
 
 | Workspace | Purpose | Auto-routed apps |
@@ -126,10 +126,10 @@ The same four themes exist on the Linux side, in
 differ per operating system, the numbers do not, so "comms is on 1" holds on
 either machine. Change a theme here and change it there too.
 
-These are `workspace_rules` (permanent), not `initial_workspace_rules`: a
-matching window is sent to its workspace every time, so moving one elsewhere
-won't stick. Swap the key to `initial_workspace_rules` for the softer version
-that only places the window when it first opens.
+These are `initial_workspace_rules`: a window is placed on its workspace when
+it first opens, and after that you can move it anywhere with `Alt+Shift+N`.
+Swap the key to `workspace_rules` if you want the strict version, which sends
+a matching window back to its workspace every time komorebi sees it.
 
 Matching is on executable name. To find the right one for a new app, focus its
 window and run `komorebic visible-windows` — it prints the `exe`, `class` and
@@ -225,7 +225,11 @@ to keep open.
     `applications.json`, which ignores every `steamwebhelper.exe` window whose
     title isn't exactly `Steam`. Override with a `manage_rules` entry if you
     want them tiled, at the cost of Steam's transient popups tiling too.
-  - **Everything else** goes in `manage_rules` (see `claude.exe`). To find the
+  - **Everything else**: first re-run `komorebic fetch-app-specific-configuration`,
+    since the community list may have caught up (it now covers `claude.exe`).
+    Only then add a `manage_rules` entry, and match on `exe` **and** `class`:
+    an `exe`-only rule also tiles the app's invisible helper windows (IME,
+    tooltips), which shows up as an empty "ghost" tile. To find the
     right identifier, focus the window and run `komorebic manage` — if it snaps
     into place, `komorebic visible-windows` will show you its exact `exe`,
     `class` and `title`. Note `komorebic manage` only lasts for that window's
