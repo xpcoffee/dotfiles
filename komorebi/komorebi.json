@@ -12,7 +12,7 @@
   "mouse_follows_focus": false,
 
   "animation": {
-    "enabled": true,
+    "enabled": false,
     "style": "EaseOutCubic",
     "duration": 200,
     "fps": 60
