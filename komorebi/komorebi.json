@@ -53,7 +53,10 @@
           "initial_workspace_rules": [
             { "kind": "Exe", "id": "WindowsTerminal.exe", "matching_strategy": "Equals" },
             { "kind": "Exe", "id": "Code.exe", "matching_strategy": "Equals" },
-            { "kind": "Exe", "id": "claude.exe", "matching_strategy": "Equals" },
+            [
+              { "kind": "Exe", "id": "claude.exe", "matching_strategy": "Equals" },
+              { "kind": "Title", "id": "Claude", "matching_strategy": "Equals" }
+            ],
             { "kind": "Exe", "id": "Docker Desktop.exe", "matching_strategy": "Equals" }
           ]
         },

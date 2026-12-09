@@ -167,6 +167,13 @@ Outlook ships as two separate programs and which one opens depends on the
 listed. Docker Desktop's executable name contains a space, which is fine in a
 JSON string but easy to mistype.
 
+Claude is the exception: its rule also matches on title (`Claude`), so only the
+main window is routed. Artifact windows are `claude.exe` too, and Claude
+reopens them already minimized at startup. komorebi only removes a minimized
+window from the workspace you're *on*, so an artifact routed to Coding while
+you're elsewhere stays behind there as an empty ghost tile. Give any other app
+whose secondary windows start minimized the same treatment.
+
 ## Gaming
 
 Games often bind `Alt+<key>` themselves, and whkd's keyboard hook wins by
