@@ -2,11 +2,20 @@
 
 `install.sh` points this repo at these hooks with `git config core.hooksPath .githooks`. The setting is repo-local, so it does not affect any other repo.
 
-## pre-commit
+## pre-commit and commit-msg
 
-This repo is public. The hook fails a commit whose staged **added lines or filenames** match any regex in `.githooks/work-patterns`, so work / employer material cannot reach the remote by accident.
+This repo is public. `pre-commit` fails a commit whose staged **added lines or filenames** match any regex in the work-patterns file, and `commit-msg` fails one whose **message** matches, so work / employer material cannot reach the remote by accident.
 
-`work-patterns` is not committed: it matches the `work-*` rule in `.gitignore`, which keeps the patterns themselves local. One extended regex per line; blank lines and `#` comments are skipped. Without the file the hook prints a notice and passes, so a fresh clone still works.
+The patterns are not committed: `.githooks/work-patterns` matches the `work-*` rule in `.gitignore`, which keeps them local. One extended regex per line, matched case-insensitively; blank lines and `#` comments are skipped. The hooks use the first file they find:
+
+1. `$DOTFILES_WORK_PATTERNS`
+2. `.githooks/work-patterns` in the current worktree
+3. `.githooks/work-patterns` in the main worktree, so linked worktrees such as `.claude/worktrees/*` are checked too (an untracked file does not exist in a new worktree)
+4. `~/.config/dotfiles/work-patterns` (`$XDG_CONFIG_HOME` if set), for other clones on the same machine
+
+Without any of them the hooks print a notice and pass, so a fresh clone still works, but nothing is checked: a clone on another machine or in a cloud session needs its own copy.
+
+Patterns catch material that is not obviously work, as well as names: internal product, repo and service names, code identifiers, and domain words that a made-up example would not use.
 
 Create it after cloning:
 

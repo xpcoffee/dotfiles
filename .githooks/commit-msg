@@ -1,0 +1,5 @@
+#!/bin/bash
+#
+# Run the work-material check on the commit message. See pre-commit.
+
+exec "$(dirname "$0")/pre-commit" --commit-msg "$1"

@@ -1,41 +1,74 @@
 #!/bin/bash
 #
-# Block staged changes that leak work / employer material into this public repo.
+# Block work / employer material from reaching this public repo.
 #
-# Patterns live in .githooks/work-patterns (one extended-regex per line, blank
-# lines and # comments skipped). That file matches the work-* gitignore rule, so
-# the patterns themselves stay local while this hook is committed.
+# As pre-commit: checks staged added lines and filenames.
+# As commit-msg (via .githooks/commit-msg): checks the commit message.
+#
+# Patterns: one extended regex per line, blank lines and # comments skipped,
+# matched case-insensitively. The first file found wins:
+#   1. $DOTFILES_WORK_PATTERNS
+#   2. .githooks/work-patterns in this worktree
+#   3. .githooks/work-patterns in the main worktree, so linked worktrees
+#      (e.g. .claude/worktrees/*) are checked too
+#   4. ${XDG_CONFIG_HOME:-~/.config}/dotfiles/work-patterns
+# The repo copies match the work-* gitignore rule, so the patterns stay local
+# while this hook is committed.
 
 set -uo pipefail
 
-patterns_file="$(git rev-parse --show-toplevel)/.githooks/work-patterns"
+find_patterns_file() {
+    local top common_dir main_top candidate
+    top="$(git rev-parse --show-toplevel)"
+    common_dir="$(git rev-parse --path-format=absolute --git-common-dir)"
+    main_top="$(dirname "${common_dir}")"
+    for candidate in \
+        "${DOTFILES_WORK_PATTERNS:-}" \
+        "${top}/.githooks/work-patterns" \
+        "${main_top}/.githooks/work-patterns" \
+        "${XDG_CONFIG_HOME:-${HOME}/.config}/dotfiles/work-patterns"; do
+        if [[ -n "${candidate}" && -f "${candidate}" ]]; then
+            echo "${candidate}"
+            return 0
+        fi
+    done
+    return 1
+}
 
-if [[ ! -f "${patterns_file}" ]]; then
-    echo "pre-commit: no ${patterns_file}; skipping work-material check." >&2
+if ! patterns_file="$(find_patterns_file)"; then
+    echo "work-material check: no work-patterns file found (see .githooks/README.md); NOT checked." >&2
     exit 0
 fi
 
-# Added lines only, so pre-existing text in a touched file doesn't block a commit.
-added="$(git diff --cached --unified=0 --diff-filter=ACMR | grep -E '^\+' | grep -vE '^\+\+\+')"
-staged_names="$(git diff --cached --name-only --diff-filter=ACMR)"
-haystack="${added}"$'\n'"${staged_names}"
+if [[ "${1:-}" == "--commit-msg" ]]; then
+    what="commit message"
+    # Comment lines are stripped by git before the commit is made.
+    haystack="$(grep -v '^#' "$2")"
+else
+    what="staged changes"
+    # Added lines only, so pre-existing text in a touched file doesn't block a commit.
+    added="$(git diff --cached --unified=0 --diff-filter=ACMR | grep -E '^\+' | grep -vE '^\+\+\+')"
+    staged_names="$(git diff --cached --name-only --diff-filter=ACMR)"
+    haystack="${added}"$'\n'"${staged_names}"
+fi
 
 hits=""
-while IFS= read -r pattern; do
+while IFS= read -r pattern || [[ -n "${pattern}" ]]; do
     [[ -z "${pattern}" || "${pattern}" == \#* ]] && continue
-    match="$(echo "${haystack}" | grep -inE "${pattern}" | head -5)"
+    match="$(printf '%s\n' "${haystack}" | grep -inE -- "${pattern}" | head -5)"
     if [[ -n "${match}" ]]; then
         hits+="  pattern: ${pattern}"$'\n'
-        hits+="$(echo "${match}" | sed 's/^/    /')"$'\n'
+        hits+="$(printf '%s\n' "${match}" | sed 's/^/    /')"$'\n'
     fi
 done < "${patterns_file}"
 
 if [[ -n "${hits}" ]]; then
     cat >&2 <<MSG
-COMMIT BLOCKED: staged changes look like work material, and this repo is public.
+COMMIT BLOCKED: ${what} look like work material, and this repo is public.
+(patterns from ${patterns_file})
 
 ${hits}
-Move it to the private overlay instead:
+Generalise it (made-up domain and names), or move it to the private overlay:
   git config      -> ~/.gitconfig-work
   claude settings -> .claude/work-settings.json, then claude-build-settings
   anything else   -> a work-* path (gitignored)
